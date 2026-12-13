@@ -24,8 +24,8 @@ android {
         applicationId = "net.rainview.colortweaks"
         minSdk = 33
         targetSdk = 36
-        versionCode = 26120202
-        versionName = "26.12.02.1"
+        versionCode = 26121301
+        versionName = "26.12.13"
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
