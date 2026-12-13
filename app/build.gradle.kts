@@ -17,11 +17,11 @@ fun signingProp(envName: String, propName: String): String? =
         ?: keystoreProperties.getProperty(propName)?.takeIf { it.isNotBlank() }
 
 android {
-    namespace = "net.rainview.bettercoloros"
+    namespace = "net.rainview.colortweaks"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "net.rainview.bettercoloros"
+        applicationId = "net.rainview.colortweaks"
         minSdk = 33
         targetSdk = 36
         versionCode = 26120202

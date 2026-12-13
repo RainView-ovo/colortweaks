@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BetterColorOS</string>
+    <string name="app_name">ColorTweaks</string>
     <string name="module_description">An all-in-one Xposed optimization module for ColorOS 16 system and built-in apps</string>
-    <string name="home_title">BetterColorOS</string>
+    <string name="home_title">ColorTweaks</string>
     <string name="home_subtitle">ColorOS 16 Optimization Suite</string>
     <string name="home_category_status">Module Status</string>
     <string name="home_status_active">Module Active</string>
@@ -40,8 +40,10 @@
 
     <string name="scope_sys_name">System Framework</string>
     <string name="scope_sys_category_launch">Launch Control</string>
-    <string name="scope_sys_app_start_title">Remove Chained Launch Popup</string>
+    <string name="scope_sys_app_start_title">Remove App Launch Popup</string>
     <string name="scope_sys_app_start_summary">Remove "XX wants to open XX" confirmation popup when launching apps</string>
+    <string name="scope_sys_mini_program_title">Remove Mini Program Launch Popup</string>
+    <string name="scope_sys_mini_program_summary">Remove "XX wants to open XX mini program" confirmation popup</string>
 
     <string name="scope_settings_name">Settings</string>
     <string name="scope_settings_category_app_manager">App Management</string>
@@ -84,7 +86,7 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_category_integration">Integration</string>
     <string name="settings_module_entry_title">Show Module Entry in Settings</string>
-    <string name="settings_module_entry_summary">Show BetterColorOS shortcut at the top of Settings → System &amp; Update</string>
+    <string name="settings_module_entry_summary">Show ColorTweaks shortcut at the top of Settings → System &amp; Update</string>
     <string name="settings_hide_launcher_icon_title">Hide Launcher Icon</string>
     <string name="settings_hide_launcher_icon_summary">Hide the app icon from the launcher; still accessible via Settings or LSPosed</string>
     <string name="settings_blur_title">COUI 17 Material Blur</string>
@@ -94,7 +96,7 @@
     <string name="settings_about_developer">Developer</string>
     <string name="settings_about_developer_value">RainView</string>
     <string name="settings_about_repo_title">Source Code</string>
-    <string name="settings_about_repo_url">https://github.com/RainView-ovo/better-coloros</string>
+    <string name="settings_about_repo_url">https://github.com/RainView-ovo/colortweaks</string>
     <string name="settings_about_api">Xposed Framework</string>
     <string name="settings_about_framework_value">%1$s %2$s (API %3$d)</string>
     <string name="settings_about_api_value_inactive">libxposed API 102 (Inactive)</string>
@@ -118,4 +120,8 @@
     <string name="config_import_success">Imported %1$d settings</string>
     <string name="config_import_invalid">Invalid or unsupported config file</string>
     <string name="config_import_failed">Import failed: %1$s</string>
+    <string name="scope_systemui_name">System UI</string>
+    <string name="scope_systemui_category_theme">Theme &amp; Color</string>
+    <string name="scope_systemui_monet_title">Follow Wallpaper Monet Color</string>
+    <string name="scope_systemui_monet_summary">Re-enable system Monet dynamic color extraction from wallpaper (restart System UI to take effect)</string>
 </resources>

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BetterColorOS"
+rootProject.name = "ColorTweaks"
 include(":app")

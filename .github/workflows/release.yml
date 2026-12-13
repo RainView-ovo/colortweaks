@@ -60,7 +60,7 @@ jobs:
             echo "Release APK not found!" >&2
             exit 1
           fi
-          DEST="BetterColorOS-${TAG}.apk"
+          DEST="ColorTweaks-${TAG}.apk"
           cp "$SRC" "$DEST"
           echo "apk_path=$DEST" >> "$GITHUB_OUTPUT"
           echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
@@ -69,6 +69,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.asset.outputs.tag_name }}
-          name: BetterColorOS ${{ steps.asset.outputs.tag_name }}
+          name: ColorTweaks ${{ steps.asset.outputs.tag_name }}
           files: ${{ steps.asset.outputs.apk_path }}
           generate_release_notes: true

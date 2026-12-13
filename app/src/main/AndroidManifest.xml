@@ -7,6 +7,7 @@
         <package android:name="com.android.settings" />
         <package android:name="com.coloros.codebook" />
         <package android:name="com.android.launcher" />
+        <package android:name="com.android.systemui" />
     </queries>
 
     <application
@@ -16,7 +17,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.BetterColorOS">
+        android:theme="@style/Theme.ColorTweaks">
 
         <activity
             android:name=".MainActivity"
@@ -43,7 +44,7 @@
 
         <provider
             android:name=".config.ModulePrefsProvider"
-            android:authorities="net.rainview.bettercoloros.prefs"
+            android:authorities="net.rainview.colortweaks.prefs"
             android:exported="true" />
     </application>
 

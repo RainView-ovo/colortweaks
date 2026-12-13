@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BetterColorOS</string>
+    <string name="app_name">ColorTweaks</string>
     <string name="module_description">ColorOS 16 聚合优化 Xposed 模块，专注系统与内置应用体验增强</string>
-    <string name="home_title">BetterColorOS</string>
+    <string name="home_title">ColorTweaks</string>
     <string name="home_subtitle">ColorOS 16 聚合优化模块</string>
     <string name="home_category_status">模块状态</string>
     <string name="home_status_active">模块已激活</string>
@@ -40,8 +40,10 @@
 
     <string name="scope_sys_name">系统框架</string>
     <string name="scope_sys_category_launch">启动管控</string>
-    <string name="scope_sys_app_start_title">移除链式启动弹窗</string>
-    <string name="scope_sys_app_start_summary">移除应用跳转时的 XX 想要打开 XX 确认弹窗</string>
+    <string name="scope_sys_app_start_title">移除应用跳转弹窗</string>
+    <string name="scope_sys_app_start_summary">移除应用间跳转时的「XX 想要打开 XX」确认弹窗</string>
+    <string name="scope_sys_mini_program_title">移除小程序跳转弹窗</string>
+    <string name="scope_sys_mini_program_summary">移除跳转小程序时的「XX 想要打开 XX 小程序」确认弹窗</string>
 
     <string name="scope_settings_name">设置</string>
     <string name="scope_settings_category_app_manager">应用管理</string>
@@ -84,7 +86,7 @@
     <string name="settings_theme_dark">深色</string>
     <string name="settings_category_integration">系统集成</string>
     <string name="settings_module_entry_title">在设置中显示模块入口</string>
-    <string name="settings_module_entry_summary">在设置 → 系统与更新顶部显示 BetterColorOS 快捷入口</string>
+    <string name="settings_module_entry_summary">在设置 → 系统与更新顶部显示 ColorTweaks 快捷入口</string>
     <string name="settings_hide_launcher_icon_title">隐藏桌面图标</string>
     <string name="settings_hide_launcher_icon_summary">隐藏桌面应用图标，仍可通过设置或 LSPosed 管理器进入</string>
     <string name="settings_blur_title">COUI 17 材质模糊</string>
@@ -94,7 +96,7 @@
     <string name="settings_about_developer">开发者</string>
     <string name="settings_about_developer_value">RainView</string>
     <string name="settings_about_repo_title">项目地址</string>
-    <string name="settings_about_repo_url">https://github.com/RainView-ovo/better-coloros</string>
+    <string name="settings_about_repo_url">https://github.com/RainView-ovo/colortweaks</string>
     <string name="settings_about_api">Xposed 框架</string>
     <string name="settings_about_framework_value">%1$s %2$s (API %3$d)</string>
     <string name="settings_about_api_value_inactive">libxposed API 102（未激活）</string>
@@ -118,4 +120,8 @@
     <string name="config_import_success">已导入 %1$d 项配置</string>
     <string name="config_import_invalid">无效或不受支持的配置文件</string>
     <string name="config_import_failed">导入失败：%1$s</string>
+    <string name="scope_systemui_name">系统界面</string>
+    <string name="scope_systemui_category_theme">主题与色彩</string>
+    <string name="scope_systemui_monet_title">跟随壁纸莫奈取色</string>
+    <string name="scope_systemui_monet_summary">启用系统原生壁纸动态取色（开启后重启系统界面生效）</string>
 </resources>

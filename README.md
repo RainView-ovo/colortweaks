@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/icon.svg" width="96" height="96" alt="BetterColorOS Icon" />
+<img src="docs/icon.svg" width="96" height="96" alt="ColorTweaks Icon" />
 
-# BetterColorOS
+# ColorTweaks
 
 **面向 ColorOS 16 的聚合优化 Xposed 模块，专注系统与内置应用体验增强。**
 
@@ -10,39 +10,36 @@
 ![Device](https://img.shields.io/badge/Tested%20on-OnePlus%20Ace%203%20Pro-EB0028?style=flat-square)
 ![Framework](https://img.shields.io/badge/Xposed-libxposed%20API%20102%20%7C%20LSPosed-4CAF50?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-26.12.02-informational?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)
 
 </div>
 
 ---
 
-## ✨ 功能特性
+## 📢 更名公告与旧版迁移
 
-所有功能均可在模块内按需单独开启，配置实时同步至对应应用。
+原 **BetterColorOS** 现已正式更名为 **ColorTweaks**（包名由 `net.rainview.bettercoloros` 变更为 `net.rainview.colortweaks`）。此次更名主要是为了避免与已有同名项目冲突和混淆。
 
-### 🛠️ 系统限制与权限管理
-- **移除链式启动弹窗**：屏蔽应用间跳转时的「XX 想要打开 XX」二次确认弹窗，跳转更流畅。
-- **移除读取应用列表权限白名单**：解除系统内置白名单豁免，允许在权限管理中管控全部第三方应用的「读取应用列表」权限。
+本次调整仅涉及项目名称、包名及标识，**原有功能与维护节奏均保持不变**（后续更新将统一使用新名称）。感谢大家一直以来的支持！
 
-### 🖥️ 桌面与交互增强
-- **允许锁定桌面卡片**：在系统桌面卡片、小组件与快捷方式的长按菜单中新增「锁定卡片 / 解锁卡片」选项。锁定后点击卡片无反应，防止日常误触，同时不影响长按菜单与拖动排序。
+由于包名变更，Android 系统无法直接覆盖安装，请按以下步骤从旧版平滑迁移：
+1. **导出旧版配置**：在旧版 `BetterColorOS` 首页导出配置为 `.json` 备份文件。
+2. **安装并启用新版**：安装 **ColorTweaks** APK，在 LSPosed 管理器中启用新模块并重新勾选作用域。
+3. **导入配置**：打开 **ColorTweaks** 导入刚才导出的 `.json` 文件（已兼容旧包名导出的配置格式）。
+4. **清理旧版**：停用并卸载旧版 `BetterColorOS`，最后重启对应的作用域应用（若启用了系统框架功能需重启设备）。
 
-### ⌨️ 输入法与辅助填充
-- **验证码一键全部输入**：点击短信验证码气泡时直接一次性填充完整验证码，告别逐位延迟输入。
-- **自定义验证码输入延迟**：若关闭一键输入，可自由调整逐位输入时的字符间隔（支持 `0–5000 ms`，默认 `150 ms`）。
-- **隐藏 AI 写作浮标**：隐藏搜狗输入法定制版键盘顶部工具栏中的 AI 写作入口图标，保持工具栏简洁。
+---
 
-### ⚙️ 系统设置与管理
-- **默认显示系统应用**：进入「设置 → 应用管理」时默认展示系统应用，无需每次手动切换筛选。
-- **显示应用占用大小**：在应用管理列表右侧直接显示每个应用的存储占用大小。
-- **停用应用免输密码**：在应用详情页停用应用时跳过锁屏密码验证。
-- **软件更新入口控制**：自由控制「设置 → 系统与更新」中软件更新入口的显示方式（默认 / 强制显示 / 强制隐藏）。
-- **版本卡片显示控制**：自由控制「设置 → 关于本机」顶部 ColorOS 版本卡片的显示方式（默认 / 强制显示 / 强制隐藏）。
+## ✨ 亮点功能
 
-### 🎨 模块集成与外观
-- **在系统设置中显示模块入口**：在「设置 → 系统与更新」顶部添加 BetterColorOS 快捷入口，并支持直接在系统设置内嵌打开模块页面。
-- **隐藏桌面图标**：隐藏桌面上的模块图标，隐藏后仍可通过系统设置快捷入口或 LSPosed 管理器进入。
-- **ColorOS 风格界面**：基于 COUI KMP 构建，支持浅色 / 深色 / 跟随系统主题、全局功能搜索，以及各作用域页面右上角快捷重启（需 Root 权限）。
+以下为部分代表性功能，更多细项可在模块内按需开启：
+
+- **移除应用与小程序跳转弹窗**：屏蔽应用间及小程序跳转时的「XX 想要打开 XX」二次确认弹窗。
+- **跟随壁纸莫奈取色**：重新启用系统级壁纸动态取色（Monet），自动提取壁纸色板并实时生效。
+- **移除读取应用列表权限白名单**：解除系统内置白名单豁免，允许在权限管理中自由管控全部第三方应用的「读取应用列表」权限。
+- **设置显示应用占用大小**：在「设置 → 应用管理」列表右侧直观显示每个应用的存储占用大小。
+- **验证码一键全部输入**：点击短信验证码气泡时直接一次性填充完整验证码，取消逐位延迟输入。
+- **隐藏搜狗输入法 AI 写作图标**：隐藏搜狗输入法定制版键盘顶部工具栏中的 AI 写作入口。
 
 ---
 
@@ -65,9 +62,9 @@
 | 搜狗输入法定制版 | `com.sohu.inputmethod.sogouoem` | 隐藏键盘顶部 AI 写作浮标 |
 
 ### 三步安装与激活
-1. **安装模块**：下载并安装 BetterColorOS APK。
-2. **启用作用域**：打开 LSPosed 管理器，启用 BetterColorOS 并勾选你需要优化的应用作用域。
-3. **配置并重启**：打开 BetterColorOS 开启所需功能开关，随后强行停止并重启对应的作用域应用即可生效（各作用域页面右上角提供快捷重启按钮；「系统框架」需重启设备）。
+1. **安装模块**：下载并安装 ColorTweaks APK。
+2. **启用作用域**：打开 LSPosed 管理器，启用 ColorTweaks 并勾选你需要优化的应用作用域。
+3. **配置并重启**：打开 ColorTweaks 开启所需功能开关，随后强行停止并重启对应的作用域应用即可生效（各作用域页面右上角提供快捷重启按钮；「系统框架」需重启设备）。
 
 ---
 
@@ -90,7 +87,7 @@
 - 因系统版本差异、第三方模块冲突或不当操作导致的系统异常、卡开机或数据丢失，作者不承担任何责任。
 - **救砖思路**：若启用模块后出现无法开机或系统桌面持续崩溃，可通过以下方式恢复：
   - **LSPosed 安全模式**：在开机过程中按住音量键或通过 LSPosed 支持的快捷键触发禁用模块。
-  - **ADB / Recovery**：连接电脑使用 ADB 或进入自定义 Recovery（如 TWRP）禁用或卸载 BetterColorOS / LSPosed 模块后重启设备。
+  - **ADB / Recovery**：连接电脑使用 ADB 或进入自定义 Recovery（如 TWRP）禁用或卸载 ColorTweaks / LSPosed 模块后重启设备。
 
 ---
 
@@ -104,4 +101,4 @@
 - [Jetpack Compose](https://developer.android.com/jetpack/compose) & AndroidX — 现代化 Android UI 工具包（Apache-2.0）
 
 ### 开源协议
-本项目采用 [MIT License](LICENSE) 开源。
+本项目采用 [GNU General Public License v3.0 (GPL-3.0-or-later)](LICENSE) 开源。
