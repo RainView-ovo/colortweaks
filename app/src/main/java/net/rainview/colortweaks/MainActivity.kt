@@ -6,15 +6,14 @@ import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.view.Window
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,13 +27,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.zIndex
 import androidx.core.view.WindowCompat
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
@@ -68,9 +67,7 @@ class MainActivity : ComponentActivity() {
         embeddedResources?.let { return it }
         val base = baseContext ?: return null
         if (base.packageName == BuildConfig.APPLICATION_ID) return null
-        val res = runCatching {
-            base.packageManager.getResourcesForApplication(BuildConfig.APPLICATION_ID)
-        }.getOrNull() ?: return null
+        val res = EmbeddedActivityHost.getOrLoadModuleResources(base) ?: return null
         @Suppress("DEPRECATION")
         res.updateConfiguration(super.getResources().configuration, super.getResources().displayMetrics)
         embeddedResources = res
@@ -97,7 +94,8 @@ class MainActivity : ComponentActivity() {
         val isEmbedded = applicationContext.packageName != BuildConfig.APPLICATION_ID ||
             intent?.hasExtra(EmbeddedActivityHost.EXTRA_EMBEDDED_ACTIVITY) == true
         if (isEmbedded) {
-            setTheme(R.style.Theme_ColorTweaks)
+            // Preserve the host SubSettings windowAnimationStyle while ensuring no ActionBar is shown.
+            requestWindowFeature(Window.FEATURE_NO_TITLE)
             val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
             window.setBackgroundDrawable(
@@ -131,65 +129,48 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
-                    var contentReady by remember { mutableStateOf(!isEmbedded) }
-                    LaunchedEffect(Unit) {
-                        if (!contentReady) {
-                            withFrameNanos { }
-                            contentReady = true
-                        }
-                    }
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(COUITheme.colorScheme.background),
                     ) {
-                        AnimatedVisibility(
-                            visible = contentReady,
-                            enter = fadeIn(
-                                animationSpec = tween(
-                                    durationMillis = ColorOSMotion.ALPHA_OUT_DURATION_MS,
-                                    easing = ColorOSMotion.AlphaEasing,
-                                ),
-                            ),
-                        ) {
-                            var currentRoute by remember { mutableStateOf(Route.Home) }
-                            ColorOSPageHost(
-                                targetRoute = currentRoute,
-                                onBackCompleted = { currentRoute = parentRouteOf(currentRoute) },
-                            ) { route ->
-                                when (route) {
-                                    Route.Home -> HomeScreen(
-                                        onNavigate = { currentRoute = it },
-                                        onBack = if (isEmbedded) ({ finish() }) else null,
-                                    )
-                                    Route.SogouSettings -> SogouScopeScreen(onBack = { currentRoute = Route.Home })
-                                    Route.SecurityPermissionSettings -> SecurityPermissionScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.SettingsScope -> SettingsScopeScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.CodeBookSettings -> CodeBookScopeScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.LauncherSettings -> LauncherScopeScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.SystemUiSettings -> SystemUiScopeScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.SystemFrameworkSettings -> SystemFrameworkScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.ModuleSettings -> ModuleSettingsScreen(
-                                        uiSettings = uiSettings,
-                                        onOpenCredits = { currentRoute = Route.OpenSourceCredits },
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.OpenSourceCredits -> OpenSourceCreditsScreen(
-                                        onBack = { currentRoute = Route.ModuleSettings },
-                                    )
-                                }
+                        var currentRoute by remember { mutableStateOf(Route.Home) }
+                        ColorOSPageHost(
+                            targetRoute = currentRoute,
+                            onBackCompleted = { currentRoute = parentRouteOf(currentRoute) },
+                        ) { route ->
+                            when (route) {
+                                Route.Home -> HomeScreen(
+                                    onNavigate = { currentRoute = it },
+                                    onBack = if (isEmbedded) ({ finish() }) else null,
+                                )
+                                Route.SogouSettings -> SogouScopeScreen(onBack = { currentRoute = Route.Home })
+                                Route.SecurityPermissionSettings -> SecurityPermissionScreen(
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.SettingsScope -> SettingsScopeScreen(
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.CodeBookSettings -> CodeBookScopeScreen(
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.LauncherSettings -> LauncherScopeScreen(
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.SystemUiSettings -> SystemUiScopeScreen(
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.SystemFrameworkSettings -> SystemFrameworkScreen(
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.ModuleSettings -> ModuleSettingsScreen(
+                                    uiSettings = uiSettings,
+                                    onOpenCredits = { currentRoute = Route.OpenSourceCredits },
+                                    onBack = { currentRoute = Route.Home },
+                                )
+                                Route.OpenSourceCredits -> OpenSourceCreditsScreen(
+                                    onBack = { currentRoute = Route.ModuleSettings },
+                                )
                             }
                         }
                     }
@@ -239,6 +220,20 @@ private fun ColorOSPageHost(
 
     val activeMotion = motion
     val pageSurface = COUITheme.colorScheme.surface
+    val visibleRoutes = remember(activeMotion, displayedRoute) {
+        if (activeMotion == null) {
+            listOf(displayedRoute)
+        } else {
+            val backgroundRoute = if (activeMotion.back) activeMotion.to else activeMotion.from
+            val foregroundRoute = if (activeMotion.back) activeMotion.from else activeMotion.to
+            if (backgroundRoute == foregroundRoute) {
+                listOf(foregroundRoute)
+            } else {
+                listOf(backgroundRoute, foregroundRoute)
+            }
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -246,63 +241,60 @@ private fun ColorOSPageHost(
             .clipToBounds()
             .onSizeChanged { size -> if (size.width > 0) width = size.width },
     ) {
-        if (activeMotion == null) {
-            key(displayedRoute) {
-                content(displayedRoute)
-            }
-        } else {
-            val raw = progress.value.coerceIn(0f, 1f)
-            val backgroundRoute = if (activeMotion.back) activeMotion.to else activeMotion.from
-            val foregroundRoute = if (activeMotion.back) activeMotion.from else activeMotion.to
-
-            val fgFraction = if (activeMotion.back) {
-                ColorOSMotion.CloseExitTranslateEasing.transform(raw)
-            } else {
-                ColorOSMotion.OpenEnterTranslateEasing.transform(raw)
-            }
-            val bgFraction = if (activeMotion.back) {
-                ColorOSMotion.CloseEnterTranslateEasing.transform(raw)
-            } else {
-                ColorOSMotion.OpenExitTranslateEasing.transform(raw)
-            }
-            val alphaFraction = ColorOSMotion.AlphaEasing.transform(raw)
-
-            val backgroundShift = if (activeMotion.back) {
-                -width.toFloat() * ColorOSMotion.PARALLAX_RATIO * (1f - bgFraction)
-            } else {
-                -width.toFloat() * ColorOSMotion.PARALLAX_RATIO * bgFraction
-            }
-            val foregroundShift = if (activeMotion.back) {
-                width.toFloat() * fgFraction
-            } else {
-                width.toFloat() * (1f - fgFraction)
-            }
-            val backgroundAlpha = if (activeMotion.back) {
-                ColorOSMotion.BACK_MIN_ALPHA + (1f - ColorOSMotion.BACK_MIN_ALPHA) * alphaFraction
-            } else {
-                1f - (1f - ColorOSMotion.BACK_MIN_ALPHA) * alphaFraction
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        translationX = backgroundShift.roundToInt().toFloat()
-                        alpha = backgroundAlpha
-                    }
-                    .background(pageSurface),
-            ) {
-                key(backgroundRoute) { content(backgroundRoute) }
-            }
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        translationX = foregroundShift.roundToInt().toFloat()
-                    }
-                    .background(pageSurface),
-            ) {
-                key(foregroundRoute) { content(foregroundRoute) }
+        for (route in visibleRoutes) {
+            key(route) {
+                val isForeground = activeMotion == null ||
+                    route == (if (activeMotion.back) activeMotion.from else activeMotion.to)
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .zIndex(if (isForeground) 1f else 0f)
+                        .graphicsLayer {
+                            val currentMotion = activeMotion
+                            if (currentMotion == null) {
+                                translationX = 0f
+                                alpha = 1f
+                                return@graphicsLayer
+                            }
+                            val raw = progress.value.coerceIn(0f, 1f)
+                            if (isForeground) {
+                                val fgFraction = if (currentMotion.back) {
+                                    ColorOSMotion.CloseExitTranslateEasing.transform(raw)
+                                } else {
+                                    ColorOSMotion.OpenEnterTranslateEasing.transform(raw)
+                                }
+                                val shift = if (currentMotion.back) {
+                                    width.toFloat() * fgFraction
+                                } else {
+                                    width.toFloat() * (1f - fgFraction)
+                                }
+                                translationX = shift.roundToInt().toFloat()
+                                alpha = 1f
+                            } else {
+                                val bgFraction = if (currentMotion.back) {
+                                    ColorOSMotion.CloseEnterTranslateEasing.transform(raw)
+                                } else {
+                                    ColorOSMotion.OpenExitTranslateEasing.transform(raw)
+                                }
+                                val alphaFraction = ColorOSMotion.AlphaEasing.transform(raw)
+                                val shift = if (currentMotion.back) {
+                                    -width.toFloat() * ColorOSMotion.PARALLAX_RATIO * (1f - bgFraction)
+                                } else {
+                                    -width.toFloat() * ColorOSMotion.PARALLAX_RATIO * bgFraction
+                                }
+                                translationX = shift.roundToInt().toFloat()
+                                alpha = if (currentMotion.back) {
+                                    ColorOSMotion.BACK_MIN_ALPHA +
+                                        (1f - ColorOSMotion.BACK_MIN_ALPHA) * alphaFraction
+                                } else {
+                                    1f - (1f - ColorOSMotion.BACK_MIN_ALPHA) * alphaFraction
+                                }
+                            }
+                        }
+                        .background(pageSurface),
+                ) {
+                    content(route)
+                }
             }
         }
     }

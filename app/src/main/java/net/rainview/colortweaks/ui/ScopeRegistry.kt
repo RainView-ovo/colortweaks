@@ -14,6 +14,7 @@ import net.rainview.colortweaks.R
 import net.rainview.colortweaks.config.PrefKeys
 import java.text.Collator
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 enum class Route {
     Home,
@@ -81,6 +82,15 @@ object ScopeRegistry {
         ),
     )
 
+    private val resolvedCache = ConcurrentHashMap<String, ResolvedScopeApp>()
+
+    fun preload(context: Context) {
+        val appContext = context.applicationContext ?: context
+        scopes.forEach { spec ->
+            resolve(appContext, spec)
+        }
+    }
+
     fun isScopeEnabled(packageName: String, activeScopes: Set<String>?): Boolean {
         if (activeScopes == null) return true
         return if (packageName == PrefKeys.SYSTEM_FRAMEWORK_PKG) {
@@ -124,8 +134,9 @@ object ScopeRegistry {
     }
 
     fun resolve(context: Context, spec: ScopeAppSpec): ResolvedScopeApp {
+        resolvedCache[spec.packageName]?.let { return it }
         val pm = context.packageManager
-        return try {
+        val resolved = try {
             val info = pm.getPackageInfo(spec.packageName, PackageManager.PackageInfoFlags.of(0))
             val appInfo = info.applicationInfo
             val isAvailable = appInfo != null &&
@@ -149,6 +160,8 @@ object ScopeRegistry {
                 installed = false,
             )
         }
+        resolvedCache[spec.packageName] = resolved
+        return resolved
     }
 
     private fun Drawable.toImageBitmap(): ImageBitmap {

@@ -60,25 +60,23 @@ fun HomeScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
-    var resumeTick by remember { mutableIntStateOf(0) }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 XposedBridgeState.refreshActiveScopes()
-                resumeTick++
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val activeScopes = XposedBridgeState.activeScopes
-    val resolvedScopes = remember(context, activeScopes, resumeTick) {
+    val resolvedScopes = remember(context, activeScopes) {
         ScopeRegistry.resolveAllSorted(context, activeScopes)
     }
     val visiblePackages = remember(resolvedScopes) {
         resolvedScopes.mapTo(mutableSetOf()) { it.spec.packageName }
     }
-    val resolvedFeatures = remember(context, visiblePackages, resumeTick) {
+    val resolvedFeatures = remember(context, visiblePackages) {
         FeatureRegistry.resolveAll(context).filter { it.spec.scopePackage in visiblePackages }
     }
     var searchQuery by rememberSaveable { mutableStateOf("") }
