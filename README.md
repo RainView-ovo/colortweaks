@@ -9,7 +9,7 @@
 ![Platform](https://img.shields.io/badge/ColorOS-16.0.2%20(Android%2016)-0078D7?style=flat-square)
 ![Device](https://img.shields.io/badge/Tested%20on-OnePlus%20Ace%203%20Pro-EB0028?style=flat-square)
 ![Framework](https://img.shields.io/badge/Xposed-libxposed%20API%20102%20%7C%20LSPosed-4CAF50?style=flat-square)
-![Version](https://img.shields.io/badge/Version-26.12.13-informational?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2026.12.14-informational?style=flat-square)
 ![License](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)
 
 </div>
