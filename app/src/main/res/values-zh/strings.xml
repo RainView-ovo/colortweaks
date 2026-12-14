@@ -64,7 +64,7 @@
     <string name="scope_settings_system_update_title">软件更新入口</string>
     <string name="scope_settings_system_update_summary">控制在系统与更新页软件更新入口的显示方式</string>
 
-    <string name="scope_codebook_name">密码本</string>
+    <string name="scope_codebook_name">常用信息与密码</string>
     <string name="scope_codebook_category_autofill">验证码填充</string>
     <string name="scope_codebook_instant_sms_title">验证码一键全部输入</string>
     <string name="scope_codebook_instant_sms_summary">点击短信验证码气泡时一次性输入完整验证码，不再逐位延迟填充</string>

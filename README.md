@@ -58,7 +58,7 @@
 | 系统界面 | `com.android.systemui` | 跟随壁纸莫奈取色（Monet 动态取色） |
 | 设置 | `com.android.settings` | 应用管理、停用免密、更新入口、版本卡片及设置内嵌入口 |
 | 系统桌面 | `com.android.launcher` | 桌面卡片与小组件防误触锁定 |
-| 密码本 | `com.coloros.codebook` | 短信验证码一键填充与自定义输入延迟 |
+| 常用信息与密码 | `com.coloros.codebook` | 短信验证码一键填充与自定义输入延迟 |
 | 权限管理 | `com.oplus.securitypermission` | 读取应用列表权限白名单移除 |
 | 搜狗输入法定制版 | `com.sohu.inputmethod.sogouoem` | 隐藏键盘顶部 AI 写作图标 |
 
